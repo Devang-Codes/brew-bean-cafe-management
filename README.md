@@ -1,166 +1,451 @@
-# Brew & Bean Cafe Management System
 
-A full stack cafe website built for the Sqrock IT Solutions internship (Task 2, Cafe Website).
-It has a customer website, a separate admin dashboard, a REST API and a SQLite database.
+# ☕ Brew & Bean — Cafe Management System
 
-| Part | Technology |
-| --- | --- |
-| Frontend | React 18, Vite, React Router, Phosphor icons, Manrope font |
-| Backend | Node.js, Express, JWT authentication, bcrypt password hashing |
-| Database | SQLite (a single file, created automatically on first start) |
+**A Full-Stack Cafe Management Platform | React · Vite · Node.js · Express · SQLite**
+
+Brew & Bean is a full-stack cafe management application developed for the Sqrock IT Solutions Web Development Internship. It combines a customer-facing cafe website with a separate administrator dashboard and REST API.
+
+Customers can explore the menu, place orders, reserve tables, manage their accounts, and submit reviews. Administrators can manage menu items, orders, reservations, tables, customers, promo codes, reviews, messages, and cafe settings.
+
+<p align="center">
+
+  **🌐 Live Demo:** [Visit Brew & Bean](https://brew-bean-cafe-management.onrender.com)
+
+  **💻 GitHub Repository:** [Devang-Codes/brew-bean-cafe-management](https://github.com/Devang-Codes/brew-bean-cafe-management)
+
+</p>
 
 ---
 
-## 1. Before you start (Windows)
+## ✨ Features
 
-1. Install **Node.js 20 LTS or 22 LTS** from https://nodejs.org (choose the LTS button, keep the default options).
-2. Open **PowerShell** and check it worked:
-   ```powershell
-   node -v
-   npm -v
-   ```
-3. Extract the ZIP. If you can, extract it to a folder such as `C:\projects\brew-bean-cafe-management` rather than a OneDrive folder. OneDrive can lock the database file while it syncs.
+### 👤 Customer Features
 
-## 2. First time setup
+- **Customer Authentication:** Sign up and sign in with password hashing.
+- **Menu Discovery:** Browse menu items across five categories.
+- **Search & Filtering:** Search menu items, filter by category, and view vegetarian options.
+- **Sorting:** Sort menu items.
+- **Shopping Cart:** Add items, update quantities, and manage cart contents.
+- **Checkout:** Select tips, apply promo codes, and choose pickup or dine-in options.
+- **Pickup Scheduling:** Select a preferred pickup time.
+- **Order Tracking:** View order history and order status through the customer dashboard.
+- **Order Cancellation:** Cancel eligible pending orders.
+- **Table Reservations:** Select a date, guest count, and time slot with availability checks.
+- **Reservation History:** View and manage customer reservations.
+- **Reviews:** Submit reviews for administrator approval.
+- **Customer Profile:** Access account information and dashboard at `/account`.
 
-Open PowerShell inside the project folder (in File Explorer, click the address bar, type `powershell`, press Enter) and run:
+### 🛡️ Administrator Features
+
+- **Separate Admin Login:** Dedicated administrator login at `/admin/login`.
+- **Role-Based Access:** Server-side authorization separates customer and administrator permissions.
+- **Dashboard:** View statistics, quick actions, recent orders, and table status.
+- **Menu Management:** Add, edit, hide, and manage menu items and prices.
+- **Order Management:** Review and update order statuses.
+- **Reservation Management:** View and manage table reservations.
+- **Table Management:** Manage cafe tables.
+- **Customer Management:** Access customer records.
+- **Promo Code Management:** Create and manage promotional codes.
+- **Review Management:** Review and approve customer feedback.
+- **Message Management:** View customer contact messages.
+- **Settings Management:** Update cafe information and settings.
+
+### 🎨 UI & Experience
+
+- Responsive customer website and admin dashboard.
+- Dark mode.
+- Animated interface with reduced-motion support.
+- Cream and dark-brown cafe-inspired homepage.
+- Featured menu items and Best Sellers section.
+- Separate cart experience with an orange visual theme.
+- Admin dashboard with colorful statistic cards.
+- Responsive layouts designed for mobile screens.
+
+---
+
+## 🛠️ Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React 18, Vite, React Router |
+| UI & Icons | Phosphor Icons, Manrope Font |
+| Backend | Node.js, Express.js |
+| Database | SQLite |
+| Authentication | JWT |
+| Password Security | bcrypt |
+| API Architecture | REST API |
+| Hosting | Render |
+
+### Key Technical Details
+
+- React frontend with React Router.
+- Express backend for application APIs and business logic.
+- SQLite relational database.
+- JWT-based authentication for protected sessions.
+- bcrypt password hashing.
+- Separate customer and administrator access.
+- Database tables for users, menu items, orders, reservations, tables, reviews, messages, promo codes, and settings.
+
+---
+
+## ⚙️ Requirements
+
+- **Node.js:** Version 20 LTS or 22 LTS recommended.
+- **npm:** Installed with Node.js.
+- **Visual Studio Code:** Recommended code editor.
+
+---
+
+## 🚀 Installation & Setup
+
+Follow these steps to run Brew & Bean locally on Windows.
+
+### 1. Install Node.js
+
+Download and install the LTS version from:
+
+[https://nodejs.org](https://nodejs.org)
+
+Verify the installation using PowerShell:
+
+```powershell
+node -v
+npm -v
+```
+
+### 2. Extract and Open the Project
+
+Extract the project ZIP.
+
+For best results, use a local directory such as:
+
+```text
+C:\projects\brew-bean-cafe-management
+```
+
+Avoid extracting the project inside a OneDrive-synced folder because file synchronization can interfere with SQLite database files.
+
+Open the project folder in Visual Studio Code.
+
+### 3. First-Time Setup
+
+Open PowerShell in the project root and run:
 
 ```powershell
 npm run setup
 ```
 
-This installs everything for both the client and the server, then creates a `.env` file with a random `JWT_SECRET`. It takes one to two minutes.
+This command:
 
-## 3. Run it
+- Installs dependencies for the frontend and backend.
+- Creates the local `.env` file.
+- Generates a random `JWT_SECRET`.
+
+### 4. Configure Administrator Credentials
+
+Open `.env` and configure your private administrator credentials:
+
+```env
+ADMIN_EMAIL=your-admin-email@example.com
+ADMIN_PASSWORD=your-own-secure-password
+```
+
+Replace the demonstration values with your own credentials.
+
+The administrator account is created from the `.env` configuration when the server starts. The password is hashed and saved automatically.
+
+**Important:** Never publish your `.env` file, JWT secret, or administrator password on GitHub.
+
+### 5. Start the Application
+
+Run:
 
 ```powershell
 npm run dev
 ```
 
-Then open **http://localhost:5173** in your browser.
+Open the website:
 
-* The website runs on port 5173 (Vite) and talks to the API on port 5000.
-* The database file `server/database/cafe.sqlite` is created on first start with the menu, tables and settings already filled in.
-* Stop everything with `Ctrl + C`.
+**http://localhost:5173**
 
-### Run it as one production server
+The application uses:
+
+- Frontend: Vite on port `5173`.
+- Backend: Express API on port `5000`.
+- Database: `server/database/cafe.sqlite`.
+
+The SQLite database is created automatically on first start with the menu, tables, and settings populated.
+
+Stop the application using:
+
+```text
+Ctrl + C
+```
+
+### 6. Run as a Single Production Server
+
+Alternatively, build and serve the application through Express:
 
 ```powershell
 npm run serve
 ```
 
-This builds the React app and serves it from the Express server at **http://localhost:5000**.
+This builds the React application and serves it from the backend at:
 
-## 4. Accounts
+**http://localhost:5000**
 
-### Admin account
+---
 
-Open **http://localhost:5173/admin/login**.
+## 🔐 Account & Authentication
 
-The admin account is created from the `.env` file when the server starts:
+### Administrator Account
 
+Open the separate administrator login page:
+
+**http://localhost:5173/admin/login**
+
+The administrator account is created using the values in `.env` when the server starts.
+
+- Administrator login is separate from customer login.
+- Customer accounts cannot sign in to the administrator dashboard.
+- Passwords are hashed before being stored.
+- Server-side role checks protect administrative operations.
+
+### Customer Account
+
+Customers can create accounts through:
+
+**http://localhost:5173/signup**
+
+Password requirements:
+
+- At least 8 characters.
+- Must contain a letter and a number.
+
+After signing in, customers can place orders, reserve tables, submit reviews, and access their dashboard at:
+
+**http://localhost:5173/account**
+
+---
+
+## 📋 Main Application Workflows
+
+### 🛒 Customer Order Workflow
+
+1. Browse the menu.
+2. Add items to the cart.
+3. Update quantities and select a tip.
+4. Apply a promotional code if available.
+5. Choose pickup or dine-in.
+6. Select a pickup time.
+7. Sign in or create a customer account.
+8. Submit the order.
+9. Track order status through the customer dashboard.
+
+### 🪑 Table Reservation Workflow
+
+1. Open the reservation page.
+2. Select a reservation date.
+3. Choose the number of guests.
+4. Check available time slots.
+5. Submit the reservation.
+6. Administrator reviews and manages the reservation.
+
+The application checks table availability and prevents conflicting reservations.
+
+### 🛡️ Administrator Order Workflow
+
+Administrators can manage the order lifecycle:
+
+```text
+Review → Accept → Preparing → Ready → Completed
 ```
-ADMIN_EMAIL=admin@brewandbean.example
-ADMIN_PASSWORD=change_this_secure_password
-```
 
-Change `ADMIN_PASSWORD` in `.env` to your own password and restart the server. The new password is hashed and saved automatically. The admin login page is separate from the customer login, and a customer account cannot sign in to it.
+The administrator can also record the payment status after collecting payment at the cafe.
 
-### Customer accounts
+---
 
-Customers create their own account at **/signup**. Passwords need at least 8 characters with a letter and a number. After signing in they can order, book tables, leave reviews and open their dashboard at **/account**.
+## 🧪 Testing
 
-## 5. Testing
+### Automatic API Test Suite
 
-### Automatic API test
+Run:
 
 ```powershell
 npm test
 ```
 
-This starts the server on a spare port with a temporary database and runs 50 plus checks: sign up and login rules, admin and customer separation, order totals, reservation conflicts, cancellation rules, reviews, contact messages and admin management. You should see `0 failed` at the end.
+The automated test suite starts the server on a spare port with a temporary database and executes more than 50 checks.
 
-### Manual test script (about 10 minutes)
+Test coverage includes:
 
-1. **Menu**: open `/menu`, search for "burger", switch categories, turn on Vegetarian only.
-2. **Order**: add two items, open the cart, change quantities, pick a tip, try the promo code WELCOME10, choose a pickup time with Change, then continue to payment. You will be asked to sign up. Place the order and check the confirmation page.
-3. **Customer dashboard**: open `/account`, check the order status, cancel a second pending order.
-4. **Admin**: sign in at `/admin/login`, open Orders, accept the order, move it to preparing, ready, completed, then mark it paid. Refresh the customer dashboard and watch the status change. The dashboard revenue updates once an order is completed.
-5. **Reservation**: open `/reserve`, pick tomorrow, 4 guests, choose a time and book. Book the same table and time again with the "Any table" option, then keep booking until the times grey out. In Admin, open Reservations and confirm one.
-6. **Reviews**: submit a review from `/reviews`. It stays hidden until you approve it in Admin, Reviews.
-7. **Contact**: send a message from `/contact` and read it in Admin, Messages.
-8. **Menu management**: in Admin, Menu, add an item, edit its price, switch it to hidden and check that it shows as sold out on the website.
-9. **Responsive and dark mode**: use the moon icon in the navigation, and narrow the browser to phone width.
+- Customer registration and login rules.
+- Administrator and customer role separation.
+- Order total calculations.
+- Reservation conflict prevention.
+- Cancellation rules.
+- Reviews and contact messages.
+- Administrator management operations.
 
-## 6. Features
+A successful run should finish with:
 
-See **PROJECT_FEATURE_AUDIT.md** for the full checklist against the internship brief.
-
-Highlights:
-
-* Homepage with hero, introduction, featured items, animated tagline, how it works, carousel, reviews and FAQ
-* Menu from SQLite with five categories, search, vegetarian filter and sorting
-* Cart page with tip choices, promo code, pickup or dine in and pickup time, then a payment step, order tracking and cancellation
-* Table reservations with live availability and conflict prevention
-* Customer login, signup, profile, order history and reservation history
-* Separate admin login with role checks on the server
-* Admin modules: dashboard (gradient stat cards, quick actions, recent orders, live table status), menu, orders, reservations, tables, customers, promo codes, reviews, messages, settings
-* Dark mode, animations (reduced motion respected), responsive down to 390px
-
-## 6b. Look and feel
-
-The design follows the three reference screenshots: a cream and dark brown coffee homepage with a Best Sellers row, an orange cart page, and a dark admin dashboard with colorful stat cards. Best Sellers are the three items with the most orders. Until orders exist, items marked "Show on homepage" fill the row. The drink illustration and menu pictures are vector art made for this project, so there are no photo files. Admin menu items accept a photo link if you want real photography.
-
-Promo codes: a sample code **WELCOME10** (10 percent off the items total) is created on first start. Manage codes in Admin, Promo codes. Delete or turn off the sample before you publish.
-
-Upgrading from the first version: if you already ran the project, just replace the files and start it again. The database is upgraded automatically and your data is kept.
-
-## 7. Payments
-
-Online payment is **not** integrated. Checkout records the payment method the customer plans to use (cash, UPI or card) and the admin marks the order paid when the money is collected at the cafe. Nothing on the site claims otherwise.
-
-## 8. Project structure
-
+```text
+0 failed
 ```
+
+### Manual Testing Checklist
+
+- [ ] Open the menu and search for a burger.
+- [ ] Switch between menu categories.
+- [ ] Enable the Vegetarian filter.
+- [ ] Add items to the cart and change quantities.
+- [ ] Apply the `WELCOME10` promotional code.
+- [ ] Complete a test order.
+- [ ] Verify the order in the customer dashboard.
+- [ ] Test cancellation of a pending order.
+- [ ] Sign in to the administrator dashboard.
+- [ ] Update an order through its status workflow.
+- [ ] Create a table reservation.
+- [ ] Test reservation availability and conflict prevention.
+- [ ] Submit a customer review and approve it through Admin.
+- [ ] Submit a contact message and view it in Admin.
+- [ ] Add, edit, and hide a menu item.
+- [ ] Test dark mode and responsive layouts.
+
+---
+
+## 🎟️ Promo Codes
+
+A sample promotional code is created automatically on first start:
+
+**`WELCOME10` — 10% discount on the items total.**
+
+Manage promotional codes through:
+
+**Admin → Promo Codes**
+
+Delete or disable the sample promotional code before publishing the application as a real cafe website.
+
+---
+
+## 💳 Payment Information
+
+Online payment gateway integration is **not implemented**.
+
+The checkout process records the payment method selected by the customer:
+
+- Cash
+- UPI
+- Card
+
+The administrator marks an order as paid after the money is collected at the cafe. The application does not process online transactions.
+
+---
+
+## 📁 Project Structure
+
+```text
 brew-bean-cafe-management/
-  client/            React app (pages, components, layouts, context, services, hooks, utils, styles)
-  server/            Express API (controllers, routes, middleware, services, database, utils)
-    database/schema.sql   all tables
-    database/seed.js      menu, tables, settings and admin setup
-  scripts/           setup-env.js and smoke-test.js
-  .env.example       copy of the settings you can change
-  PROJECT_FEATURE_AUDIT.md
+│
+├── client/
+│   ├── pages/
+│   ├── components/
+│   ├── layouts/
+│   ├── context/
+│   ├── services/
+│   ├── hooks/
+│   ├── utils/
+│   └── styles/
+│
+├── server/
+│   ├── controllers/
+│   ├── routes/
+│   ├── middleware/
+│   ├── services/
+│   ├── database/
+│   │   ├── schema.sql
+│   │   └── seed.js
+│   └── utils/
+│
+├── scripts/
+│   ├── setup-env.js
+│   └── smoke-test.js
+│
+├── .env.example
+├── PROJECT_FEATURE_AUDIT.md
+└── package.json
 ```
 
-## 9. Sample content to replace
+---
 
-The cafe name is a fictional demo. In **Admin, Settings** replace the placeholder address, phone number, email and social links. The three starter reviews are sample data. Remove them in **Admin, Reviews** before you publish the site. Menu images are built in illustrations, so the project works offline. In Admin, Menu you can paste a real photo link for any item.
+## 🚀 Production Build & Deployment
 
-## 10. Submission checklist from the internship brief
+### Build Command
 
-* Push the source to GitHub (`.gitignore` already excludes `node_modules`, `.env` and the database).
-* Deploy and share the live link (see below).
-* Take screenshots of the homepage, menu, reservation, customer dashboard and admin dashboard.
-* Write a LinkedIn post about the project and tag Sqrock IT Solutions.
+```powershell
+npm install
+npm run build
+```
 
-### Deploying
+### Start Command
 
-Any host that runs Node.js works. Use these commands:
+```powershell
+npm start
+```
 
-* Build command: `npm install && npm run build`
-* Start command: `npm start`
-* Environment variables: everything in `.env.example`, with your own `JWT_SECRET` and `ADMIN_PASSWORD`.
+### Environment Configuration
 
-SQLite is a file. On hosts with a temporary file system (many free tiers) the data resets on every restart, so attach a persistent disk and point `DATABASE_PATH` at it.
+Configure the values from `.env.example` in your hosting provider.
 
-## 11. Troubleshooting
+At minimum, use your own:
 
-* **`JWT_SECRET is missing`**: run `npm run setup` or copy `.env.example` to `.env`.
-* **Port already in use**: change `PORT` in `.env` (and the proxy target in `client/vite.config.js` if you use `npm run dev`).
-* **`better-sqlite3` fails to install**: use Node 20 or 22 LTS. Newer or older Node versions may need Visual Studio build tools.
-* **Blank page after `npm run serve`**: run `npm run build` first, then `npm start`.
-* **Reset all data**: stop the server and delete `server/database/cafe.sqlite`. It is recreated on the next start.
+- `JWT_SECRET`
+- `ADMIN_PASSWORD`
 
-## Visual design update
+Keep all backend secrets private.
 
-The customer-facing homepage now uses a photography-led neighbourhood-cafe direction: editorial typography, a full-width navigation bar, real cafe and food photography, restrained layouts and simpler product presentation. Menu items use their configured `image_url` when provided; otherwise the frontend uses curated Unsplash photography for common menu categories. These remote fallback photos require an internet connection. For a fully branded deployment, upload your own cafe and menu photographs and set each menu item's image URL in the admin dashboard.
+### SQLite Persistence
+
+SQLite stores application records in a database file.
+
+On hosting services with temporary filesystems, stored data may reset after a restart or redeployment.
+
+For reliable deployment:
+
+- Attach persistent storage.
+- Configure `DATABASE_PATH` to point to the persistent database file.
+- Maintain regular database backups.
+
+---
+
+## ⚠️ Important Notes & Limitations
+
+- Brew & Bean is a portfolio and internship demonstration project.
+- The cafe name is a fictional demo.
+- Replace placeholder address, phone number, email, and social links under **Admin → Settings** before presenting it as a real business.
+- Three starter reviews are sample data. Remove them under **Admin → Reviews** before publishing.
+- Online payment processing is not integrated.
+- Checkout records the intended payment method; administrators mark payments after collection.
+- SQLite data may be lost on hosting services without persistent storage.
+- Menu illustrations are built into the project. Admins can add real menu photo links through menu management.
+
+---
+
+## 👨‍💻 Developer
+
+**Developed by Devang Shelar**
+
+- GitHub: [Devang-Codes](https://github.com/Devang-Codes)
+- Project Repository: [Brew & Bean — Cafe Management System](https://github.com/Devang-Codes/brew-bean-cafe-management)
+- Live Application: [Brew & Bean Live Demo](https://brew-bean-cafe-management.onrender.com)
+
+---
+
+<p align="center">
+
+  **⭐ If you find this project interesting, consider giving the repository a star!**
+
+  *Brew & Bean — Bringing cafe experiences together.*
+
+</p>
+:::
